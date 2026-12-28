@@ -12,21 +12,13 @@ Each extension includes the Kribble engine and works without a Kribble server. T
 
 ## Build
 
-The engine is built in [`kribble-web`](https://github.com/getkribble/kribble-web). Clone it next to this repository, with the packages that its README names. Then:
-
-```sh
-cd kribble-web
-node build.mjs engine # writes dist/engine
-
-cd ../kribble-ide-extensions/vscode
-pnpm install
-node package.mjs ../../kribble-web/dist/engine # writes dist/kribble-vscode.vsix
-```
-
-Then, in `vscode/`:
+You need Node.js 26 with pnpm. In `vscode/`:
 
 | Command | Description |
 | --- | --- |
+| `pnpm install` | Installs the packages, including the engine from `@kribble/cli` |
+| `node package.mjs` | Writes the extension to `dist/kribble-vscode.vsix` |
+| `node package.mjs <folder>` | Uses the engine from a folder, such as `dist/engine` of [`kribble-web`](https://github.com/getkribble/kribble-web) |
 | `code --install-extension dist/kribble-vscode.vsix --force` | Installs the extension |
 | `node test/run.mjs <path of Code>` | Tests it in a VS Code with its own settings |
 

@@ -1,2 +1,4 @@
 allowBuilds:
   '@vscode/vsce-sign': false # only signs, which the marketplace does itself
+minimumReleaseAgeExclude:
+  - '@kribble/*'

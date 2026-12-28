@@ -36,5 +36,5 @@
   },
   "scripts": { "test": "node test/run.mjs", "package": "node package.mjs" },
   "dependencies": { "vscode-languageclient": "^9.0.1" },
-  "devDependencies": { "@vscode/vsce": "^4.1.1", "playwright-core": "^1.55.0" }
+  "devDependencies": { "@kribble/cli": "^0.1.0", "@vscode/vsce": "^4.1.1", "playwright-core": "^1.55.0" }
 }
