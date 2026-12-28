@@ -1,0 +1,40 @@
+{
+  "name": "kribble",
+  "displayName": "Kribble",
+  "description": "Markdown with tabs, steps, cards, diagrams and charts, shown as the finished page in the Markdown preview.",
+  "categories": ["Programming Languages", "Visualization"],
+  "keywords": ["markdown", "preview", "documentation", "diagram", "chart", "tabs", "callout"],
+  "publisher": "kribble",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "homepage": "https://getkribble.com",
+  "repository": { "type": "git", "url": "https://github.com/getkribble/kribble-ide-extensions.git", "directory": "vscode" },
+  "bugs": "https://github.com/getkribble/kribble-ide-extensions/issues",
+  "icon": "icon.png",
+  "engines": { "vscode": "^1.100.0" },
+  "main": "extension.js",
+  "activationEvents": ["onLanguage:markdown"],
+  "contributes": {
+    "grammars": [
+      { "scopeName": "source.diagram", "path": "./engine/editor-grammars/source.diagram.json" },
+      { "scopeName": "markdown.diagram", "path": "./engine/editor-grammars/markdown.diagram.json", "injectTo": ["text.html.markdown"] },
+      { "scopeName": "source.chart", "path": "./engine/editor-grammars/source.chart.json" },
+      { "scopeName": "markdown.chart", "path": "./engine/editor-grammars/markdown.chart.json", "injectTo": ["text.html.markdown"] }
+    ],
+    "markdown.markdownItPlugins": true,
+    "markdown.previewStyles": ["./engine/vscode-preview/preview.css"],
+    "markdown.previewScripts": ["./engine/vscode-preview/preview.js"],
+    "configuration": {
+      "title": "Pages",
+      "properties": {
+        "pages.engine": { "type": "string", "default": "", "scope": "machine", "description": "Path to a different version of the Kribble engine (engine.mjs). By default, the included one is used." },
+        "pages.hideMarkup": { "type": "boolean", "default": true, "description": "Hide markup on all lines except the current one." },
+        "pages.preview": { "type": "boolean", "default": true, "scope": "resource", "description": "Display blocks in the Markdown preview. Disable this for files that contain HTML, because pages display HTML as text." }
+      }
+    }
+  },
+  "scripts": { "test": "node test/run.mjs", "package": "node package.mjs" },
+  "dependencies": { "vscode-languageclient": "^9.0.1" },
+  "devDependencies": { "@vscode/vsce": "^4.1.1", "playwright-core": "^1.55.0" }
+}
